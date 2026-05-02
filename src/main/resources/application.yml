@@ -1,0 +1,12 @@
+spring:
+  application:
+    name: normaliser
+
+normaliser:
+  titles:
+    - Architect
+    - Software Engineer
+    - Quality Engineer
+    - Business Analyst
+    - Accountant
+  minScore: 0.3
