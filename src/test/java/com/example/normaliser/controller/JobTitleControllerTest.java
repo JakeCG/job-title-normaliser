@@ -18,7 +18,8 @@ import java.util.stream.Stream;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @WebMvcTest(JobTitleController.class)
 class JobTitleControllerTest {
@@ -39,8 +40,8 @@ class JobTitleControllerTest {
 		mockMvc.perform(post("/api/job-titles/normalise")
 								.contentType(MediaType.APPLICATION_JSON)
 								.content("""
-                        { "input": "%s" }
-                    """.formatted(input)))
+											{ "input": "%s" }
+											""".formatted(input)))
 				.andExpect(status().isOk())
 				.andExpect(jsonPath("$.result").value(expectedBody));
 	}
@@ -60,8 +61,8 @@ class JobTitleControllerTest {
 		mockMvc.perform(post("/api/job-titles/normalise")
 								.contentType(MediaType.APPLICATION_JSON)
 								.content("""
-                            { "input": "unknown" }
-                        """))
+											{ "input": "unknown" }
+											"""))
 				.andExpect(status().isNotFound())
 				.andExpect(jsonPath("$.status").value(404))
 				.andExpect(jsonPath("$.error").value("Not Found"))

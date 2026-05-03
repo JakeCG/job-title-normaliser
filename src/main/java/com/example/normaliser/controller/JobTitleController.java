@@ -2,11 +2,11 @@ package com.example.normaliser.controller;
 
 import com.example.normaliser.domain.JobTitle;
 import com.example.normaliser.dto.JobTitleRequest;
+import com.example.normaliser.exception.NotFoundException;
 import com.example.normaliser.service.JobTitleService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -55,7 +55,7 @@ public class JobTitleController {
 		log.debug("Incoming request: input='{}'", request.input());
 		
 		return service.matchTitle(new JobTitle(request.input()))
-					   .map(job -> ResponseEntity.ok(Map.of("result", job.value())))
-					   .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "No matching job title"));
+						.map(job -> ResponseEntity.ok(Map.of("result", job.value())))
+						.orElseThrow(() -> new NotFoundException("No matching job title"));
 	}
 }

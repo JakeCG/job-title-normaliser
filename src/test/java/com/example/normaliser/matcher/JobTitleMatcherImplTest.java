@@ -30,9 +30,7 @@ class JobTitleMatcherImplTest {
 			String expectedMatch
 	) {
 		when(calculator.calculateSimilarity(any(), any()))
-				.thenAnswer(invocation -> {
-					return similarityScores[callCount++];
-				});
+				.thenAnswer(invocation -> similarityScores[callCount++]);
 		
 		JobTitleMatcher matcher = new JobTitleMatcherImpl(
 				candidates,
@@ -107,9 +105,8 @@ class JobTitleMatcherImplTest {
 			SimilarityCalculator calc,
 			double threshold
 	) {
-		assertThatThrownBy(() ->
-								   new JobTitleMatcherImpl(titles, calc, threshold)
-		).isInstanceOf(IllegalArgumentException.class);
+		assertThatThrownBy(() -> new JobTitleMatcherImpl(titles, calc, threshold))
+				.isInstanceOf(IllegalArgumentException.class);
 	}
 	
 	static Stream<Arguments> invalidConstructorCases() {

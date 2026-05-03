@@ -156,9 +156,9 @@ All errors return a structured ErrorResponse.
 ./gradlew test
 ```
 
-### Run integration tests
+### Run functional tests
 ```bash
-./gradlew integrationTest
+./gradlew functionalTest
 ```
 
 ### Run all checks (Unit + Integration)
@@ -181,7 +181,7 @@ src/
  │    ├── service
  │    └── similarity
  └── test/java
- └── integrationTest/java
+ └── functionalTest/java
 ```
 
 ---

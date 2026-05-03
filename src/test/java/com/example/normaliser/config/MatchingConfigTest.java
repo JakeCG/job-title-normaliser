@@ -14,10 +14,6 @@ class MatchingConfigTest {
 	private JobTitleMatcher jobTitleMatcher;
 	
 	@Test
-	void contextLoads() {
-	}
-	
-	@Test
 	void jobTitleMatcherShouldBeWiredCorrectly() {
 		assertThat(jobTitleMatcher).isNotNull();
 		assertThat(jobTitleMatcher).isInstanceOf(JobTitleMatcher.class);

@@ -3,6 +3,7 @@ package com.example.normaliser.config;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
+import org.junit.jupiter.params.provider.ValueSource;
 
 import java.util.List;
 import java.util.stream.Stream;
@@ -39,17 +40,10 @@ class NormaliserPropertiesTest {
 	}
 	
 	@ParameterizedTest
-	@MethodSource("invalidScoreCases")
+	@ValueSource(doubles = {-0.1, 1.5})
 	void shouldThrowExceptionWhenMinScoreInvalid(double minScore) {
 		assertThatThrownBy(() -> new NormaliserProperties(List.of("Software Engineer"), minScore))
 				.isInstanceOf(IllegalArgumentException.class)
 				.hasMessage("minScore must be between 0.0 and 1.0");
-	}
-	
-	static Stream<Double> invalidScoreCases() {
-		return Stream.of(
-				-0.1,
-				1.5
-		);
 	}
 }

@@ -32,36 +32,36 @@ tasks.withType(Test).configureEach {
 }
 
 configurations {
-	integrationTestImplementation
-	integrationTestRuntimeOnly
+	functionalTestImplementation
+	functionalTestRuntimeOnly
 
-	integrationTestImplementation.extendsFrom testImplementation
-	integrationTestRuntimeOnly.extendsFrom testRuntimeOnly
+	functionalTestImplementation.extendsFrom testImplementation
+	functionalTestRuntimeOnly.extendsFrom testRuntimeOnly
 }
 
 sourceSets {
-	integrationTest {
+	functionalTest {
 		java {
-			srcDir file('src/integrationTest/java')
+			srcDir file('src/functionalTest/java')
 		}
 		resources {
-			srcDir file('src/integrationTest/resources')
+			srcDir file('src/functionalTest/resources')
 		}
 	}
 }
 
 dependencies {
-	integrationTestImplementation sourceSets.main.output
+	functionalTestImplementation sourceSets.main.output
 }
 
-tasks.register('integrationTest', Test) {
-	description = 'Runs integration tests'
+tasks.register('functionalTest', Test) {
+	description = 'Runs functional tests'
 	group = 'verification'
 
-	testClassesDirs = sourceSets.integrationTest.output.classesDirs
-	classpath = sourceSets.integrationTest.runtimeClasspath
+	testClassesDirs = sourceSets.functionalTest.output.classesDirs
+	classpath = sourceSets.functionalTest.runtimeClasspath
 
 	shouldRunAfter test
 }
 
-check.dependsOn tasks.named('integrationTest')
+check.dependsOn tasks.named('functionalTest')

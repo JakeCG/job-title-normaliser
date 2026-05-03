@@ -1,4 +1,4 @@
-package com.example.normaliser.integration;
+package com.example.normaliser.functional;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -13,7 +13,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 @SpringBootTest
 @AutoConfigureMockMvc
-class JobTitleIntegrationTest {
+class JobTitleFunctionalTest {
 	
 	@Autowired
 	private MockMvc mockMvc;

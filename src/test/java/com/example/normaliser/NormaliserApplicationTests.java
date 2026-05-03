@@ -10,6 +10,7 @@ class NormaliserApplicationTests {
 
 	@Test
 	void contextLoads() {
+		// no-op
 	}
 
 }

@@ -48,9 +48,9 @@ public class JaccardSimilarityCalculator implements SimilarityCalculator {
 								.replaceAll("[^a-zA-Z0-9 ]", "")
 								.toLowerCase()
 								.split("\\s+"))
-					   .filter(s -> !s.isBlank())
-					   .filter(s -> !STOPWORDS.contains(s))
-					   .collect(Collectors.toSet());
+						.filter(s -> !s.isBlank())
+						.filter(s -> !STOPWORDS.contains(s))
+						.collect(Collectors.toSet());
 	}
 	
 	private static final Set<String> STOPWORDS = Set.of(
